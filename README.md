@@ -50,7 +50,7 @@ All values below have been verified on the active, live network:
 Every official release artifact is cryptographically signed offline by the VERA Core team using Ed25519 GPG release keys.
 
 ### 1. Download Release Artifacts
-Download `install.sh`, `vera_node`, `vera_cli`, `testnet-genesis.json`, `SHA256SUMS`, `SHA256SUMS.sig`, and `vera-release.pub`.
+Download all the assets of the release into one empty folder (the loop in [Quick Start](#-quick-start-with-vera-join-recommended) does this): `sha256sum -c` checks every file listed in `SHA256SUMS`.
 
 ### 2. Verify SHA-256 Checksums
 ```bash
@@ -86,7 +86,7 @@ The automated `vera-join` management script streamlines full node and validator 
 
 ```bash
 # Create a clean directory
-VER=v0.3.0-testnet   # use the latest release: https://github.com/Vera-SmartChain/vera-node-releases/releases/latest
+VER=v0.4.0-testnet   # use the latest release: https://github.com/Vera-SmartChain/vera-node-releases/releases/latest
 mkdir -p ~/vera-$VER && cd ~/vera-$VER
 
 # Download all 11 canonical release artifacts
@@ -123,6 +123,10 @@ sudo vera-join --activate
 # Manual upgrade to latest official release with automatic rollback if health checks fail
 sudo vera-join --upgrade
 
+# A release that changes the network protocol or consensus (v0.4.0 changes the protocol)
+# is installed only with this confirmation
+sudo vera-join --upgrade --yes-consensus-upgrade
+
 # Enable daily automated upgrade check (opt-in systemd timer)
 sudo vera-join --enable-auto-upgrade
 
@@ -154,7 +158,7 @@ Full nodes sync the entire blockchain state, validate transactions and blocks ag
 3. Launch the node connected to the official seed peer:
    ```bash
    ./vera_node \
-     --genesis genesis.json \
+     --genesis testnet-genesis.json \
      --data-dir ./data \
      --rpc-port 8545 \
      --p2p-port 26656 \
@@ -178,7 +182,7 @@ For 24/7 reliability, run `vera_node` under a dedicated, non-root system user wi
    ```bash
    sudo useradd -r -s /usr/sbin/nologin -d /var/lib/vera vera
    sudo mkdir -p /var/lib/vera/data /etc/vera
-   sudo cp genesis.json /etc/vera/testnet-genesis.json
+   sudo cp testnet-genesis.json /etc/vera/testnet-genesis.json
    sudo cp vera_node /usr/local/bin/vera_node
    sudo chmod 755 /usr/local/bin/vera_node
    sudo chown -R vera:vera /var/lib/vera
@@ -204,17 +208,14 @@ For 24/7 reliability, run `vera_node` under a dedicated, non-root system user wi
 
 VERA SmartChain uses a permissioned validator set on testnet to ensure stability and prevent Sybil degradation of BFT consensus.
 
-1. **Generate your cryptographic validator key pair:**
-   ```bash
-   ./vera_cli keygen
-   ```
-   Save the private key to `/etc/vera/validator_key.hex`:
+1. **Generate your validator key, directly into its file** (the private key is never typed or pasted, so it does not stay in the shell history):
    ```bash
    sudo mkdir -p /etc/vera
-   echo -n "<YOUR_PRIVATE_KEY_HEX>" | sudo tee /etc/vera/validator_key.hex >/dev/null
+   sudo ./vera_cli keygen --out /etc/vera/validator_key.hex
    sudo chown vera:vera /etc/vera/validator_key.hex
    sudo chmod 0600 /etc/vera/validator_key.hex
    ```
+   The command prints the **Address** and **Public Key** to send in step 2.
 
 2. **Request Allowlist Authorization & Testnet Staking Allocation:**
    Because public faucets provide 1 VERA/day per address, the Governance team transfers the required 32 VERA onboarding allocation directly to authorized testnet validators.
