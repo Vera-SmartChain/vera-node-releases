@@ -86,7 +86,7 @@ The automated `vera-join` management script streamlines full node and validator 
 
 ```bash
 # Create a clean directory
-VER=v0.4.0-testnet   # use the latest release: https://github.com/Vera-SmartChain/vera-node-releases/releases/latest
+VER=v0.4.1-testnet   # use the latest release: https://github.com/Vera-SmartChain/vera-node-releases/releases/latest
 mkdir -p ~/vera-$VER && cd ~/vera-$VER
 
 # Download all 11 canonical release artifacts
@@ -123,7 +123,7 @@ sudo vera-join --activate
 # Manual upgrade to latest official release with automatic rollback if health checks fail
 sudo vera-join --upgrade
 
-# A release that changes the network protocol or consensus (v0.4.0 changes the protocol)
+# A release that changes the network protocol or consensus (v0.4.1 changes the consensus rules from block 2600)
 # is installed only with this confirmation
 sudo vera-join --upgrade --yes-consensus-upgrade
 
