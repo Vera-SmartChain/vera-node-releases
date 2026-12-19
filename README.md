@@ -86,7 +86,7 @@ The automated `vera-join` management script streamlines full node and validator 
 
 ```bash
 # Create a clean directory
-VER=v0.4.1-testnet   # use the latest release: https://github.com/Vera-SmartChain/vera-node-releases/releases/latest
+VER=v0.4.2-testnet   # use the latest release: https://github.com/Vera-SmartChain/vera-node-releases/releases/latest
 mkdir -p ~/vera-$VER && cd ~/vera-$VER
 
 # Download all 11 canonical release artifacts
